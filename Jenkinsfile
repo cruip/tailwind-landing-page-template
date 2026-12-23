@@ -1,4 +1,4 @@
-cat > Jenkinsfile <<'EOF'
+
 pipeline {
     agent any
 
@@ -7,6 +7,7 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
                 checkout scm
@@ -16,6 +17,7 @@ pipeline {
         stage('Check Environment') {
             steps {
                 sh '''
+                    echo "Checking installed tools..."
                     node --version
                     pnpm --version
                     docker --version
@@ -50,8 +52,7 @@ pipeline {
         }
 
         failure {
-            echo 'Pipeline failed. Check the Jenkins Console Output.'
+            echo 'Pipeline failed. Check Jenkins Console Output.'
         }
     }
 }
-EOF
